@@ -1,0 +1,117 @@
+doctype html
+html(lang='da')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Online Indkøbskurv
+    style.
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+      h1, h2 {
+        color: #333;
+      }
+      .container {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .varer-section, .kurv-section {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .varer-section {
+        flex: 2;
+      }
+      .kurv-section {
+        flex: 1;
+      }
+      .vare {
+        border-bottom: 1px solid #eee;
+        padding: 15px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .vare:last-child {
+        border-bottom: none;
+      }
+      .vare-info {
+        flex: 1;
+      }
+      .vare-navn {
+        font-weight: bold;
+        font-size: 18px;
+        color: #333;
+      }
+      .vare-pris {
+        color: #28a745;
+        font-size: 16px;
+        margin-top: 5px;
+      }
+      .tilfoej-btn {
+        background-color: #007bff;
+        color: white;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+      }
+      .tilfoej-btn:hover {
+        background-color: #0056b3;
+      }
+      .kurv-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .kurv-item:last-child {
+        border-bottom: none;
+      }
+      .tom-kurv {
+        color: #999;
+        font-style: italic;
+        text-align: center;
+        padding: 20px;
+      }
+      .total {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #333;
+        font-weight: bold;
+        font-size: 18px;
+        color: #28a745;
+      }
+  body
+    h1 🛒 Online Indkøbskurv
+
+    .container
+      .varer-section
+        h2 Tilgængelige Varer
+        if varer && varer.length > 0
+          each vare in varer
+            .vare
+              .vare-info
+                .vare-navn= vare.navn
+                .vare-pris #{vare.pris} kr.
+              a.tilfoej-btn(href=`/indkobskurv/${vare.id}`) Tilføj til kurv
+        else
+          p Ingen varer tilgængelige
+
+      .kurv-section
+        h2 Din Indkøbskurv
+        if indkobskurv && indkobskurv.length > 0
+          each item in indkobskurv
+            .kurv-item
+              strong= item.navn
+              span  - #{item.pris} kr.
+          .total
+            - var total = indkobskurv.reduce((sum, item) => sum + item.pris, 0)
+            | Total: #{total} kr.
+        else
+          .tom-kurv Din indkøbskurv er tom
